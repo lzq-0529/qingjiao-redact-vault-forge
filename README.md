@@ -2,7 +2,11 @@
 
 > **100% Runs on Atlassian (Zero External Data Egress)** · **AES-256-GCM + HKDF-SHA256 Encrypted Forge Vault** · **Atlassian MCP (`rovo:mcp`) + Rovo Agent (`rovo:agent`) + Embedded `SKILL.md` (`rovo:skill`)** · **Teamwork Graph Privacy Blast Radius**
 
-Built for **Atlassian Codegeist 2026** (*Apps for Specialized Industries*, *Best App with Atlassian MCP*, *Best Agents*, *Best Apps with Teamwork Graph Integration*, and *Best Marketplace Published App*).
+Built for **Atlassian Codegeist 2026** (*Apps for Specialized Industries* + *Best App with Atlassian MCP*, with native *Rovo Agent*, *Rovo Skill*, and *Teamwork Graph* integrations).
+
+- **Devpost Submission:** https://devpost.com/software/qingjiao-redact-vault
+- **YouTube Demo Video (1080p):** https://youtu.be/nGvq-tIbuqw
+- **Forge Production App ID:** `ari:cloud:ecosystem::app/1a728855-d18c-441a-aedc-363062e2a930` (`v2.2.0` — officially certified **eligible for the Runs on Atlassian program**, `0 forge lint issues`)
 
 ---
 
