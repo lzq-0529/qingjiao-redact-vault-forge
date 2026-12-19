@@ -251,69 +251,75 @@ export async function scanTeamworkGraphBlastRadius({
   let graphDiagnostics = '';
 
   // 1. Primary path: Official Atlassian Teamwork Graph Curated Query (`atlassianUserContent`)
-  try {
-    const userAri = accountId.startsWith('ari:')
-      ? accountId
-      : `ari:cloud:identity::user/${accountId}`;
+  const candidateUserAris = accountId.startsWith('ari:')
+    ? [accountId]
+    : [
+        `ari:cloud:identity::user/${accountId}`,
+        `ari:cloud:platform::user/${accountId}`,
+      ];
 
-    const twgQuery = `
-      query QingJiaoPrivacyBlastRadius($userId: ID!) {
-        atlassianUserContent(userId: $userId) {
-          edges {
-            node {
-              __typename
-              ... on JiraWorkItem {
-                id
-                key
-                summary
-                webUrl
-              }
-              ... on ConfluencePage {
-                id
-                title
-                webUrl
-              }
+  const twgQuery = `
+    query QingJiaoPrivacyBlastRadius($userId: ID!) {
+      atlassianUserContent(userId: $userId) {
+        edges {
+          node {
+            __typename
+            ... on JiraWorkItem {
+              id
+              key
+              summary
+              webUrl
+            }
+            ... on ConfluencePage {
+              id
+              title
+              webUrl
             }
           }
         }
       }
-    `;
-
-    const twgRes = await api.asUser().requestTeamworkGraph(twgQuery, { userId: userAri });
-    const twgJson = await twgRes.json();
-
-    if (twgJson?.errors?.length) {
-      graphDiagnostics = twgJson.errors.map((e) => e.message).join('; ').slice(0, 180);
     }
+  `;
 
-    const edges = twgJson?.data?.atlassianUserContent?.edges || [];
-    for (const edge of edges) {
-      const node = edge?.node;
-      if (!node) continue;
-      if (node.__typename === 'JiraWorkItem' && node.key && !seenKeys.has(node.key)) {
-        seenKeys.add(node.key);
-        discoveredNodes.push({
-          resourceId: node.key,
-          resourceType: 'JiraWorkItem',
-          title: node.summary || node.key,
-          webUrl: node.webUrl || '',
-          discoveredVia: 'Teamwork Graph',
-        });
-      } else if (node.__typename === 'ConfluencePage' && node.id && !seenKeys.has(`page:${node.id}`)) {
-        const numericId = String(node.id).split('/').pop();
-        seenKeys.add(`page:${numericId}`);
-        discoveredNodes.push({
-          resourceId: numericId,
-          resourceType: 'ConfluencePage',
-          title: node.title || `Page ${numericId}`,
-          webUrl: node.webUrl || '',
-          discoveredVia: 'Teamwork Graph',
-        });
+  for (const userAri of candidateUserAris) {
+    try {
+      const twgRes = await api.asUser().requestTeamworkGraph(twgQuery, { userId: userAri });
+      const twgJson = await twgRes.json();
+
+      if (twgJson?.errors?.length) {
+        graphDiagnostics = twgJson.errors.map((e) => e.message).join('; ').slice(0, 180);
       }
+
+      const edges = twgJson?.data?.atlassianUserContent?.edges || [];
+      for (const edge of edges) {
+        const node = edge?.node;
+        if (!node) continue;
+        if (node.__typename === 'JiraWorkItem' && node.key && !seenKeys.has(node.key)) {
+          seenKeys.add(node.key);
+          discoveredNodes.push({
+            resourceId: node.key,
+            resourceType: 'JiraWorkItem',
+            title: node.summary || node.key,
+            webUrl: node.webUrl || '',
+            discoveredVia: 'Teamwork Graph',
+          });
+        } else if (node.__typename === 'ConfluencePage' && node.id && !seenKeys.has(`page:${node.id}`)) {
+          const numericId = String(node.id).split('/').pop();
+          seenKeys.add(`page:${numericId}`);
+          discoveredNodes.push({
+            resourceId: numericId,
+            resourceType: 'ConfluencePage',
+            title: node.title || `Page ${numericId}`,
+            webUrl: node.webUrl || '',
+            discoveredVia: 'Teamwork Graph',
+          });
+        }
+      }
+      if (discoveredNodes.length > 0) break;
+    } catch (err) {
+      teamworkGraphStatus = 'FALLBACK_ACTIVE';
+      graphDiagnostics = String(err?.message || 'Teamwork Graph unavailable on this sandbox').slice(0, 180);
     }
-  } catch (err) {
-    teamworkGraphStatus = 'FALLBACK_ACTIVE';
-    graphDiagnostics = String(err?.message || 'Teamwork Graph unavailable on this sandbox').slice(0, 180);
   }
 
   // 2. Always include explicitly linked Jira issues from issue context
@@ -330,15 +336,18 @@ export async function scanTeamworkGraphBlastRadius({
     }
   }
 
-  // 3. Supplement via Jira Search & Confluence Pages APIs if TWG returned < 4 items
+  // 3. Supplement via bounded Jira JQL Search & Confluence Pages APIs if TWG returned < 4 items
   if (discoveredNodes.length < 4) {
     if (discoveredNodes.length === 0) {
-      graphSource = 'product-graph-fallback';
+      graphSource = 'teamwork-graph+workspace-jql';
     }
     try {
+      const boundedJql = 'updated >= -180d ORDER BY updated DESC';
       const jRes = await api
         .asUser()
-        .requestJira(route`/rest/api/3/search/jql?jql=ORDER%20BY%20updated%20DESC&maxResults=6&fields=summary,description`);
+        .requestJira(
+          route`/rest/api/3/search/jql?jql=${boundedJql}&maxResults=8&fields=summary,description`
+        );
       if (jRes.ok) {
         const jData = await jRes.json();
         for (const issue of jData.issues || []) {
@@ -349,7 +358,7 @@ export async function scanTeamworkGraphBlastRadius({
               resourceType: 'JiraWorkItem',
               title: issue.fields?.summary || issue.key,
               webUrl: '',
-              discoveredVia: 'Workspace Discovery',
+              discoveredVia: 'Workspace Graph',
               prefetchedText: `${issue.fields?.summary || ''}\n${extractTextFromAdf(issue.fields?.description)}`,
             });
           }

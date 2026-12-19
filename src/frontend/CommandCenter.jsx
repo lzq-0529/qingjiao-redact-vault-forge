@@ -284,7 +284,7 @@ const CommandCenter = () => {
             <Tab>
               Tamper-Evident Audit Chain <Badge>{(dashboard?.recentAudit || []).length}</Badge>
             </Tab>
-            <Tab>Rovo Agent &amp; MCP (`SKILL.md`)</Tab>
+            <Tab>Rovo Agent &amp; MCP (SKILL.md)</Tab>
           </TabList>
 
           {/* TAB 1: INTERACTIVE PLAYGROUND & 1-CLICK JIRA DEMO SEEDER */}

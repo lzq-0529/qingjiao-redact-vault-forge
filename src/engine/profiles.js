@@ -105,6 +105,7 @@ Key Witness: Sarah Jenkins (Phone: +1-212-555-0148, Email: s.jenkins@lawclient.e
 Taxpayer SSN: 289-41-7731 | Corporate EIN: 47-2918402
 Escrow Account: Acct# 884019283746 | ABA Routing: 021000021
 Proposed Settlement Amount: $2,450,000.00 wired to IBAN DE89 3704 0044 0532 0130 00.
+Related Clinical Reference: MRN-88492014 (cross-department escalation copy).
 Summary: David Morales confirmed the clinical discrepancy on 10/09/2026. Prepare a safe redacted brief for external AI summarization without revealing witness identity or escrow details.`,
   },
   finance: {

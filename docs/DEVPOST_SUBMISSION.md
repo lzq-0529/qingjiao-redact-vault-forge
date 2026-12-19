@@ -1,5 +1,11 @@
 # Codegeist 2026 Devpost Submission Package — QingJiao Redact Vault
 
+## 0. Live Verified URLs & Production Identifiers
+- **Forge App ID:** `ari:cloud:ecosystem::app/1a728855-d18c-441a-aedc-363062e2a930` (Production `v2.1.0`, **0 lint errors / 0 warnings**, officially verified **"eligible for the Runs on Atlassian program"**)
+- **Public GitHub Repo (MIT + `SKILL.md`):** `https://github.com/lzq-0529/qingjiao-redact-vault-forge`
+- **Official Forge Installation Link (Jira + Confluence):**
+  `https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence`
+
 ## 1. Track Selection Strategy
 - **Main Category (Primary):** `Apps for Specialized Industries`
 - **Eligible Bonus Categories (All Engineered Natively in 1 Cohesive App):**

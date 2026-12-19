@@ -241,12 +241,11 @@ const IssuePanel = () => {
 
   const entityHead = {
     cells: [
-      { key: 'include', content: 'Redact', width: 8 },
-      { key: 'type', content: 'Entity Type', width: 20 },
-      { key: 'cat', content: 'Domain', width: 15 },
-      { key: 'masked', content: 'Masked Preview', width: 18 },
-      { key: 'token', content: 'Replacement', width: 22 },
-      { key: 'sev', content: 'Severity', width: 17 },
+      { key: 'include', content: 'Redact', width: 9 },
+      { key: 'type', content: 'Entity & Regulation', width: 31 },
+      { key: 'masked', content: 'Masked', width: 18 },
+      { key: 'token', content: 'Replacement Token', width: 26 },
+      { key: 'sev', content: 'Severity', width: 16 },
     ],
   };
 
@@ -268,14 +267,13 @@ const IssuePanel = () => {
         key: 'type',
         content: (
           <Stack space="space.025">
-            <Text weight="semibold">{f.type}</Text>
+            <Inline space="space.075" alignBlock="center" shouldWrap>
+              <Text weight="semibold">{f.type}</Text>
+              <Lozenge appearance="default">{categoryLabel(f.category)}</Lozenge>
+            </Inline>
             <Text size="small">{f.regulation}</Text>
           </Stack>
         ),
-      },
-      {
-        key: 'cat',
-        content: <Lozenge appearance="default">{categoryLabel(f.category)}</Lozenge>,
       },
       {
         key: 'masked',
@@ -299,7 +297,7 @@ const IssuePanel = () => {
         key: 'sev',
         content: (
           <Lozenge appearance={severityAppearance(f.severity)} isBold={f.severity === 'CRITICAL'}>
-            {f.nonVaultable ? 'PCI 3.3.1 PURGE' : f.severity}
+            {f.nonVaultable ? 'PCI 3.3.1' : f.severity}
           </Lozenge>
         ),
       },
