@@ -193,11 +193,9 @@ const ConfluenceByline = () => {
 
   const entityHead = {
     cells: [
-      { key: 'inc', content: 'Redact', width: 10 },
-      { key: 'type', content: 'Entity', width: 25 },
-      { key: 'masked', content: 'Masked', width: 20 },
-      { key: 'token', content: 'Token', width: 25 },
-      { key: 'sev', content: 'Severity', width: 20 },
+      { key: 'inc', content: 'On', width: 12 },
+      { key: 'type', content: 'Entity & Severity', width: 42 },
+      { key: 'masked', content: 'Masked → Token', width: 46 },
     ],
   };
 
@@ -219,19 +217,23 @@ const ConfluenceByline = () => {
         key: 'type',
         content: (
           <Stack space="space.025">
-            <Text weight="semibold">{f.type}</Text>
+            <Inline space="space.050" alignBlock="center" shouldWrap>
+              <Text weight="semibold">{f.type}</Text>
+              <Lozenge appearance={severityAppearance(f.severity)} isBold={f.severity === 'CRITICAL'}>
+                {f.nonVaultable ? 'PCI 3.3.1' : f.severity}
+              </Lozenge>
+            </Inline>
             <Text size="small">{categoryLabel(f.category)}</Text>
           </Stack>
         ),
       },
-      { key: 'masked', content: <Code>{f.maskedPreview}</Code> },
-      { key: 'token', content: <Code>{f.nonVaultable ? f.token : mode === 'PART' ? f.partialValue : f.token}</Code> },
       {
-        key: 'sev',
+        key: 'masked',
         content: (
-          <Lozenge appearance={severityAppearance(f.severity)} isBold={f.severity === 'CRITICAL'}>
-            {f.nonVaultable ? 'PCI 3.3.1' : f.severity}
-          </Lozenge>
+          <Stack space="space.025">
+            <Code>{f.maskedPreview}</Code>
+            <Code>{f.nonVaultable ? f.token : mode === 'PART' ? f.partialValue : f.token}</Code>
+          </Stack>
         ),
       },
     ],

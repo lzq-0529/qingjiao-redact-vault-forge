@@ -241,11 +241,9 @@ const IssuePanel = () => {
 
   const entityHead = {
     cells: [
-      { key: 'include', content: 'Redact', width: 9 },
-      { key: 'type', content: 'Entity & Regulation', width: 31 },
-      { key: 'masked', content: 'Masked', width: 18 },
-      { key: 'token', content: 'Replacement Token', width: 26 },
-      { key: 'sev', content: 'Severity', width: 16 },
+      { key: 'include', content: 'On', width: 10 },
+      { key: 'type', content: 'Entity & Compliance', width: 46 },
+      { key: 'masked', content: 'Masked → Replacement Token', width: 44 },
     ],
   };
 
@@ -267,8 +265,11 @@ const IssuePanel = () => {
         key: 'type',
         content: (
           <Stack space="space.025">
-            <Inline space="space.075" alignBlock="center" shouldWrap>
+            <Inline space="space.050" alignBlock="center" shouldWrap>
               <Text weight="semibold">{f.type}</Text>
+              <Lozenge appearance={severityAppearance(f.severity)} isBold={f.severity === 'CRITICAL'}>
+                {f.nonVaultable ? 'PCI 3.3.1' : f.severity}
+              </Lozenge>
               <Lozenge appearance="default">{categoryLabel(f.category)}</Lozenge>
             </Inline>
             <Text size="small">{f.regulation}</Text>
@@ -277,28 +278,19 @@ const IssuePanel = () => {
       },
       {
         key: 'masked',
-        content: <Code>{f.maskedPreview}</Code>,
-      },
-      {
-        key: 'token',
         content: (
-          <Code>
-            {f.nonVaultable
-              ? f.token
-              : mode === 'PART'
-                ? f.partialValue
-                : mode === 'IRR'
-                  ? `[REDACTED_${f.type}]`
-                  : f.token}
-          </Code>
-        ),
-      },
-      {
-        key: 'sev',
-        content: (
-          <Lozenge appearance={severityAppearance(f.severity)} isBold={f.severity === 'CRITICAL'}>
-            {f.nonVaultable ? 'PCI 3.3.1' : f.severity}
-          </Lozenge>
+          <Stack space="space.025">
+            <Code>{f.maskedPreview}</Code>
+            <Code>
+              {f.nonVaultable
+                ? f.token
+                : mode === 'PART'
+                  ? f.partialValue
+                  : mode === 'IRR'
+                    ? `[REDACTED_${f.type}]`
+                    : f.token}
+            </Code>
+          </Stack>
         ),
       },
     ],

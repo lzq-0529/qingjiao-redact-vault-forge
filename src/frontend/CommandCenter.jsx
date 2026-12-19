@@ -402,33 +402,37 @@ const CommandCenter = () => {
                         <DynamicTable
                           head={{
                             cells: [
-                              { key: 'type', content: 'Entity Type' },
-                              { key: 'mask', content: 'Safe Masked Preview' },
-                              { key: 'tok', content: 'Output Token' },
-                              { key: 'reg', content: 'Regulation' },
-                              { key: 'sev', content: 'Severity' },
+                              { key: 'type', content: 'Entity & Severity', width: 28 },
+                              { key: 'mask', content: 'Masked → Output Token', width: 44 },
+                              { key: 'reg', content: 'Regulation', width: 28 },
                             ],
                           }}
                           rows={playResult.scan.findings.map((f) => ({
                             key: f.id,
                             cells: [
-                              { key: 'type', content: <Text weight="semibold">{f.type}</Text> },
-                              { key: 'mask', content: <Code>{f.maskedPreview}</Code> },
                               {
-                                key: 'tok',
+                                key: 'type',
                                 content: (
-                                  <Code>{f.nonVaultable ? f.token : playMode === 'PART' ? f.partialValue : f.token}</Code>
+                                  <Stack space="space.025">
+                                    <Text weight="semibold">{f.type}</Text>
+                                    <Inline space="space.050">
+                                      <Lozenge appearance={severityAppearance(f.severity)}>
+                                        {f.nonVaultable ? 'PCI 3.3.1 PURGE' : f.severity}
+                                      </Lozenge>
+                                    </Inline>
+                                  </Stack>
+                                ),
+                              },
+                              {
+                                key: 'mask',
+                                content: (
+                                  <Stack space="space.025">
+                                    <Code>{f.maskedPreview}</Code>
+                                    <Code>{f.nonVaultable ? f.token : playMode === 'PART' ? f.partialValue : f.token}</Code>
+                                  </Stack>
                                 ),
                               },
                               { key: 'reg', content: <Text size="small">{f.regulation}</Text> },
-                              {
-                                key: 'sev',
-                                content: (
-                                  <Lozenge appearance={severityAppearance(f.severity)}>
-                                    {f.nonVaultable ? 'PCI 3.3.1 PURGE' : f.severity}
-                                  </Lozenge>
-                                ),
-                              },
                             ],
                           }))}
                           rowsPerPage={8}
