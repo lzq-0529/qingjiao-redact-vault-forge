@@ -1,0 +1,291 @@
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+
+modules:
+  # 1. Jira Issue Panel — Native UI Kit (Human-in-the-Loop Redaction, Vault & Graph Blast Radius)
+  jira:issuePanel:
+    - key: qingjiao-jira-issue-panel
+      resource: issue-panel-ui
+      resolver:
+        function: ui-resolver
+      render: native
+      title: QingJiao Redact Vault
+      icon: resource:app-assets;shield-icon.svg
+
+  # 2. Jira Global Page — Executive Privacy Command Center & 1-Click Judge Playground
+  jira:globalPage:
+    - key: qingjiao-jira-command-center
+      resource: command-center-ui
+      resolver:
+        function: ui-resolver
+      render: native
+      title: QingJiao Privacy Center
+      icon: resource:app-assets;shield-icon.svg
+
+  # 3. Confluence Content Byline — Native Page PII/PHI Firewall & Reversible Vault
+  confluence:contentBylineItem:
+    - key: qingjiao-confluence-byline
+      resource: confluence-byline-ui
+      resolver:
+        function: ui-resolver
+      render: native
+      title: QingJiao Redact Vault
+      tooltip: Zero-Egress HIPAA/Legal/PCI PII Firewall & AES-256-GCM Vault
+      icon: resource:app-assets;shield-icon.svg
+
+  # 4. Confluence Global Page — Enterprise Privacy Command Center
+  confluence:globalPage:
+    - key: qingjiao-confluence-command-center
+      resource: command-center-ui
+      resolver:
+        function: ui-resolver
+      render: native
+      title: QingJiao Privacy Center
+      route: qingjiao-privacy-center
+      icon: resource:app-assets;shield-icon.svg
+
+  # 5. Atlassian MCP Server (Codegeist Bonus: Best App with Atlassian MCP)
+  rovo:mcp:
+    - key: qingjiao-redact-mcp
+      name: QingJiao Redact MCP
+      tools:
+        - scan-work-item-pii
+        - redact-and-vault-item
+        - get-sanitized-context
+        - audit-graph-blast-radius
+        - restore-from-vault
+
+  # 6. Rovo Agent (Codegeist Bonus: Best Agents)
+  rovo:agent:
+    - key: qingjiao-privacy-guard-agent
+      name: QingJiao Privacy Guard
+      description: Zero-Egress compliance agent that scans HIPAA/Legal/PCI PII, maps Teamwork Graph blast radius, vaults encrypted mappings, and provides AI-safe redacted context.
+      prompt: >
+        You are QingJiao Privacy Guard, an enterprise Zero-Egress data privacy and compliance agent running 100% on Atlassian Forge.
+        Follow the qingjiao-redact-gateway skill strictly.
+        NEVER ask users to paste raw SSNs, card numbers, CVVs, or credentials into chat.
+        Always scan first with scan-work-item-pii, check cross-product spread with audit-graph-blast-radius when relevant,
+        lock reversible mappings into the AES-256-GCM Forge Vault with redact-and-vault-item (remembering PCI DSS 3.3.1 irreversibly purges CVV/PIN),
+        and read ONLY sanitized placeholder context via get-sanitized-context before drafting clinical, legal, financial, or engineering summaries.
+        For restoration via restore-from-vault, require a human-issued approvalCode (QJA-...) and prefer writing restored text into Jira comments so raw PII never leaves Atlassian.
+      conversationStarters:
+        - Scan this Jira issue for HIPAA PHI and check its Teamwork Graph blast radius
+        - Redact sensitive PII in this ticket and draft a safe clinical summary
+        - Check if this payment incident leaks PCI card data, CVV, or API secrets
+        - Audit my connected Jira issues and Confluence pages for shared PII exposure
+      actions:
+        - scan-work-item-pii
+        - redact-and-vault-item
+        - get-sanitized-context
+        - audit-graph-blast-radius
+        - restore-from-vault
+      skills:
+        - qingjiao-redact-skill
+
+  # 7. Rovo Reusable Skill (Embedded SKILL.md + Tool Dependencies)
+  rovo:skill:
+    - key: qingjiao-redact-skill
+      source:
+        dir: skills/qingjiao-redact-gateway
+      dependencies:
+        tools:
+          - scan-work-item-pii
+          - redact-and-vault-item
+          - get-sanitized-context
+          - audit-graph-blast-radius
+          - restore-from-vault
+
+  # 8. Forge Actions (Shared across rovo:mcp, rovo:agent, and rovo:skill)
+  action:
+    - key: scan-work-item-pii
+      name: Scan Work Item PII & PHI
+      function: fn-scan-pii
+      actionVerb: GET
+      description: Scans a Jira issue, Confluence page, or raw text for HIPAA PHI, FRCP 5.2 legal PII, PCI DSS card data, national IDs, and API secrets. Returns masked previews and risk scores only (zero raw PII egress).
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: false
+          description: Jira issue key to scan, such as PROJ-12.
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: false
+          description: Numeric Confluence page ID to scan.
+        profile:
+          title: Compliance Profile
+          type: string
+          required: false
+          description: Regulatory profile to enforce (strict, hipaa, legal, finance, or devsecops).
+        rawText:
+          title: Raw Text
+          type: string
+          required: false
+          description: Optional raw text to evaluate if no issueKey or pageId is specified.
+
+    - key: redact-and-vault-item
+      name: Redact & Lock AES-256-GCM Vault
+      function: fn-redact-vault
+      actionVerb: CREATE
+      description: Replaces sensitive PII/PHI/Secrets with deterministic semantic placeholders, encrypts reversible mappings in Forge AES-256-GCM Vault, permanently purges PCI DSS 3.3.1 CVV/PIN, and optionally writes sanitized output back.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: false
+          description: Jira issue key to redact and vault.
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: false
+          description: Confluence page ID to redact and vault.
+        profile:
+          title: Compliance Profile
+          type: string
+          required: false
+          description: Regulatory profile (strict, hipaa, legal, finance, or devsecops).
+        mode:
+          title: Redaction Output Mode
+          type: string
+          required: false
+          description: Output mode (TOK for reversible placeholders, PART for FRCP/PCI last-4 masking, IRR for irreversible purge).
+        writeBack:
+          title: Write Redacted Content Back
+          type: boolean
+          required: false
+          description: When true, replaces the Jira issue description or Confluence page body with the reversible redacted text.
+        postSanitizedComment:
+          title: Post Sanitized Comment
+          type: boolean
+          required: false
+          description: When true on a Jira issue, posts an AI-safe sanitized brief as a Jira comment.
+        requireHumanApproval:
+          title: Require Human Approval Gate
+          type: boolean
+          required: false
+          description: When true, holds the vaulted sanitized text in awaiting_human_approval state until approved inside Atlassian UI.
+
+    - key: get-sanitized-context
+      name: Get Zero-Trust Sanitized Context
+      function: fn-sanitized-context
+      actionVerb: GET
+      description: Retrieves ONLY placeholder-protected context for a Jira issue or Confluence page so AI agents can reason safely without ever receiving plaintext PII, PHI, or secrets. Enforces the Human-in-the-Loop approval gate.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: false
+          description: Jira issue key to read safely.
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: false
+          description: Confluence page ID to read safely.
+        profile:
+          title: Compliance Profile
+          type: string
+          required: false
+          description: Compliance profile used if on-the-fly sanitization is required.
+
+    - key: audit-graph-blast-radius
+      name: Audit Teamwork Graph Blast Radius
+      function: fn-graph-blast-radius
+      actionVerb: GET
+      description: Queries Atlassian Teamwork Graph to inspect connected Jira work items and Confluence pages, detecting shared or overlapping unredacted PII/PHI spread across the workspace.
+      inputs:
+        issueKey:
+          title: Source Jira Issue Key
+          type: string
+          required: false
+          description: Source Jira issue key whose PII spread should be audited across Teamwork Graph.
+        pageId:
+          title: Source Confluence Page ID
+          type: string
+          required: false
+          description: Source Confluence page ID whose PII spread should be audited.
+        profile:
+          title: Compliance Profile
+          type: string
+          required: false
+          description: Regulatory profile (strict, hipaa, legal, finance, or devsecops).
+
+    - key: restore-from-vault
+      name: Restore Placeholders from Vault
+      function: fn-restore-vault
+      actionVerb: UPDATE
+      description: Restores placeholders like {{PATIENT_NAME_0001}} inside an AI-drafted summary using the AES-256-GCM Forge Vault. Strictly requires the human-issued approvalCode (QJA-...) from Atlassian UI.
+      inputs:
+        resourceId:
+          title: Vault Resource ID
+          type: string
+          required: true
+          description: Resource ID of the vaulted item (Jira key like PROJ-12 or Confluence page:12345).
+        redactedDraftText:
+          title: Redacted AI Draft Text
+          type: string
+          required: true
+          description: Placeholder-protected AI output text to re-hydrate.
+        approvalCode:
+          title: Human Approval Code
+          type: string
+          required: true
+          description: One-time human-issued approval code (QJA-...) from the QingJiao Redact Vault panel.
+        writeToJiraComment:
+          title: Write Restored Draft to Jira Comment
+          type: boolean
+          required: false
+          description: When true, writes restored output directly into Jira so plaintext never returns to external LLM context.
+
+  function:
+    - key: ui-resolver
+      handler: index.handler
+    - key: fn-scan-pii
+      handler: index.scanWorkItemPii
+    - key: fn-redact-vault
+      handler: index.redactAndVaultItem
+    - key: fn-sanitized-context
+      handler: index.getSanitizedContext
+    - key: fn-graph-blast-radius
+      handler: index.auditGraphBlastRadius
+    - key: fn-restore-vault
+      handler: index.restoreFromVaultAction
+
+resources:
+  - key: issue-panel-ui
+    path: src/frontend/IssuePanel.jsx
+  - key: confluence-byline-ui
+    path: src/frontend/ConfluenceByline.jsx
+  - key: command-center-ui
+    path: src/frontend/CommandCenter.jsx
+  - key: app-assets
+    path: assets
+
+permissions:
+  scopes:
+    # Forge KVS Encrypted Storage (100% Zero External Egress — NO external domains declared!)
+    - storage:app
+    # Jira Core Read / Write
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    # Confluence Core Read / Write
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - read:confluence-user
+    # Atlassian Teamwork Graph Scopes (Codegeist Bonus: Best Teamwork Graph Integration)
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:project:jira
+    - read:graph:space:confluence
