@@ -33,6 +33,12 @@ import {
   restoreFromVaultAction,
   scanWorkItemPii,
 } from './actions/rovoActions.js';
+import {
+  getIssueContextGlance,
+  onJiraIssueEvent,
+  syncIssueComplianceState,
+  validateTransitionPiiGate,
+} from './handlers/proactiveGuard.js';
 
 const resolver = new Resolver();
 
@@ -66,6 +72,7 @@ resolver.define('scanJiraIssue', async (req) => {
     precomputedScan: fullScan,
   });
   const vault = await getVaultRecord(issue.issueKey);
+  await syncIssueComplianceState(issue.issueKey, fullScan, vault, { asApp: false });
 
   return {
     issue: {
@@ -121,6 +128,8 @@ resolver.define('vaultAndRedactJiraIssue', async (req) => {
   let actionMessage = `Encrypted ${vault.vaultedTokenCount} tokens in Forge AES-256-GCM Vault.`;
   if (applyMode === 'replace_description') {
     await updateJiraIssueDescription(issue.issueKey, redacted.redactedText);
+    const postScan = scanText(redacted.redactedText, { profile });
+    await syncIssueComplianceState(issue.issueKey, postScan, vault, { asApp: false });
     actionMessage = `Redacted Jira description in place & encrypted ${vault.vaultedTokenCount} tokens in Vault (reversible).`;
   } else if (applyMode === 'post_comment') {
     await addJiraComment(
@@ -159,6 +168,9 @@ resolver.define('restoreJiraIssue', async (req) => {
 
   if (writeToDescription) {
     await updateJiraIssueDescription(issueKey, restored.restoredText);
+    const restoredScan = scanText(restored.restoredText, { profile: 'strict' });
+    const vault = await getVaultRecord(issueKey);
+    await syncIssueComplianceState(issueKey, restoredScan, vault, { asApp: false });
   }
 
   return {
@@ -388,11 +400,14 @@ resolver.define('seedDemoTicket', async (req) => {
 // UI Resolver export
 export const handler = resolver.getDefinitions();
 
-// Rovo Agent / Rovo Skill / rovo:mcp direct Action exports
+// Rovo Agent / Rovo Skill / rovo:mcp direct Action exports + Proactive v2.4.0 Guard exports
 export {
   scanWorkItemPii,
   redactAndVaultItem,
   getSanitizedContext,
   auditGraphBlastRadius,
   restoreFromVaultAction,
+  onJiraIssueEvent,
+  validateTransitionPiiGate,
+  getIssueContextGlance,
 };

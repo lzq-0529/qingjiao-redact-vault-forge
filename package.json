@@ -1,11 +1,12 @@
 {
   "name": "qingjiao-redact-vault",
-  "version": "1.0.0",
-  "description": "Zero-Egress Reversible PII/PHI Firewall, Encrypted Vault, Teamwork Graph Blast-Radius Scanner & Rovo MCP Gateway for Jira and Confluence (Codegeist 2026)",
+  "version": "2.4.0",
+  "description": "Zero-Egress Reversible PII/PHI Firewall, Encrypted Vault, Proactive Workflow Gate, Teamwork Graph Blast-Radius Scanner & Rovo MCP Gateway for Jira and Confluence (Codegeist 2026)",
   "main": "src/index.js",
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "benchmark": "node scripts/run-benchmark.mjs",
     "lint": "/Users/tsingj/.local/opt/node-v22.23.4/bin/forge lint"
   },
   "dependencies": {

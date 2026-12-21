@@ -44,14 +44,13 @@ export async function getCallerIdentity(fallbackAccountId = 'unknown') {
 }
 
 /**
- * Fetches a Jira issue (summary + ADF description + comments) and extracts clean text.
+ * Fetches a Jira issue (summary + ADF description + comments) using an explicit caller principal
+ * (`api.asUser()` for interactive requests or `api.asApp()` for background triggers/validators).
  */
-export async function fetchJiraIssue(issueKey) {
-  const res = await api
-    .asUser()
-    .requestJira(
-      route`/rest/api/3/issue/${issueKey}?fields=summary,description,comment,status,issuetype,project,issuelinks`
-    );
+async function fetchJiraIssueWithClient(client, issueKey) {
+  const res = await client.requestJira(
+    route`/rest/api/3/issue/${issueKey}?fields=summary,description,comment,status,issuetype,project,issuelinks`
+  );
 
   if (!res.ok) {
     const errText = await res.text();
@@ -89,6 +88,41 @@ export async function fetchJiraIssue(issueKey) {
     projectKey: fields.project?.key || '',
     linkedIssueKeys,
   };
+}
+
+/**
+ * Fetches a Jira issue (summary + ADF description + comments) and extracts clean text.
+ */
+export async function fetchJiraIssue(issueKey) {
+  return fetchJiraIssueWithClient(api.asUser(), issueKey);
+}
+
+/**
+ * Fetches a Jira issue as the Forge app (for background event triggers, workflow validators,
+ * and dynamic issueContext glance rendering).
+ */
+export async function fetchJiraIssueAsApp(issueKey) {
+  return fetchJiraIssueWithClient(api.asApp(), issueKey);
+}
+
+/**
+ * Writes the JQL-indexed `qingjiao.compliance` Jira entity property (strictly zero plaintext PII).
+ */
+export async function setJiraComplianceProperty(issueKey, propertyPayload, { asApp = false } = {}) {
+  const client = asApp ? api.asApp() : api.asUser();
+  const res = await client.requestJira(
+    route`/rest/api/3/issue/${issueKey}/properties/qingjiao.compliance`,
+    {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(propertyPayload),
+    }
+  );
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Failed to set compliance property on ${issueKey} (${res.status}): ${errText.slice(0, 160)}`);
+  }
+  return { updated: true, issueKey };
 }
 
 /**

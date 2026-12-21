@@ -30,7 +30,20 @@ modules:
       title: QingJiao Redact Vault
       icon: resource:app-assets;shield-icon.svg
 
-  # 2. Jira Global Page — Executive Privacy Command Center & 1-Click Judge Playground
+  # 2. Jira Issue Context Glance — Live Sidebar Compliance Lozenge (v2.4.0)
+  jira:issueContext:
+    - key: qingjiao-privacy-glance
+      resource: issue-panel-ui
+      resolver:
+        function: ui-resolver
+      render: native
+      title: QingJiao Privacy Status
+      label: Privacy Firewall
+      icon: resource:app-assets;shield-icon.svg
+      dynamicProperties:
+        function: fn-issue-glance
+
+  # 3. Jira Global Page — Executive Privacy Command Center & 1-Click Judge Playground
   jira:globalPage:
     - key: qingjiao-jira-command-center
       resource: command-center-ui
@@ -40,7 +53,56 @@ modules:
       title: QingJiao Privacy Center
       icon: resource:app-assets;shield-icon.svg
 
-  # 3. Confluence Content Byline — Native Page PII/PHI Firewall & Reversible Vault
+  # 4. Jira Marketplace Get-Started Admin Page (UPM Onboarding)
+  jira:adminPage:
+    - key: qingjiao-get-started
+      resource: command-center-ui
+      resolver:
+        function: ui-resolver
+      render: native
+      title: Get Started with QingJiao Redact Vault
+      useAsGetStarted: true
+
+  # 5. Jira Server-Side Fail-Closed Workflow Validator (Blocks transitions with unredacted PII/PCI SAD)
+  jira:workflowValidator:
+    - key: qingjiao-pii-transition-gate
+      name: QingJiao Zero-Egress PII/PHI & PCI 3.3.1 Gate
+      description: Server-side Forge validator that blocks Jira transitions while unredacted HIGH/CRITICAL PII, PHI, secrets, or PCI DSS 3.3.1 CVV/PIN remain exposed.
+      function: fn-workflow-validator
+
+  # 6. Jira JQL-Indexed Entity Property (Enables site-wide JQL compliance queries)
+  jira:entityProperty:
+    - key: qingjiao-compliance-property
+      entityType: issue
+      propertyKey: qingjiao.compliance
+      values:
+        - path: riskLevel
+          type: string
+          searchAlias: qingjiaoRiskLevel
+        - path: riskScore
+          type: number
+          searchAlias: qingjiaoRiskScore
+        - path: piiCount
+          type: number
+          searchAlias: qingjiaoPiiCount
+        - path: vaulted
+          type: string
+          searchAlias: qingjiaoVaulted
+        - path: gateStatus
+          type: string
+          searchAlias: qingjiaoGateStatus
+
+  # 7. Proactive Zero-Egress Event Trigger (Auto-scans created & updated Jira issues with ignoreSelf)
+  trigger:
+    - key: qingjiao-jira-autoscan-trigger
+      function: fn-issue-trigger
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+
+  # 8. Confluence Content Byline — Native Page PII/PHI Firewall & Reversible Vault
   confluence:contentBylineItem:
     - key: qingjiao-confluence-byline
       resource: confluence-byline-ui
@@ -258,9 +320,9 @@ modules:
       name: Restore Placeholders from Vault
       function: fn-restore-vault
       actionVerb: UPDATE
-      description: Restores placeholders like {{PATIENT_NAME_0001}} inside an
-        AI-drafted summary using the AES-256-GCM Forge Vault. Strictly requires
-        the human-issued approvalCode (QJA-...) from Atlassian UI.
+      description: Verifies human-issued approvalCode (QJA-...) and re-hydrates
+        AI-drafted placeholder text directly inside Jira comments so plaintext
+        PII is NEVER returned in external MCP or LLM responses.
       inputs:
         resourceId:
           title: Vault Resource ID
@@ -299,6 +361,12 @@ modules:
       handler: index.auditGraphBlastRadius
     - key: fn-restore-vault
       handler: index.restoreFromVaultAction
+    - key: fn-issue-trigger
+      handler: index.onJiraIssueEvent
+    - key: fn-workflow-validator
+      handler: index.validateTransitionPiiGate
+    - key: fn-issue-glance
+      handler: index.getIssueContextGlance
 
 resources:
   - key: issue-panel-ui

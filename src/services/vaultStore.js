@@ -28,6 +28,41 @@ function vaultStorageKey(resourceId) {
   return `qj_vault:${safe}`;
 }
 
+function autoScanStorageKey(resourceId) {
+  const safe = String(resourceId || 'unknown')
+    .replace(/[^a-zA-Z0-9:._-]/g, '_')
+    .slice(0, 120);
+  return `qj_scan:${safe}`;
+}
+
+/**
+ * Persists tamper-resistant scan compliance metadata in Forge KVS (authoritative source for
+ * workflow validators and sidebar glance — immune to user-writable Jira issue property spoofing).
+ */
+export async function saveAutoScanState(resourceId, state) {
+  if (!resourceId) return null;
+  await kvs.set(autoScanStorageKey(resourceId), {
+    resourceId: String(resourceId),
+    riskLevel: String(state?.riskLevel || 'CLEAN'),
+    riskScore: Number(state?.riskScore || 0),
+    piiCount: Number(state?.piiCount || 0),
+    pciSadCount: Number(state?.pciSadCount || 0),
+    vaulted: String(state?.vaulted || 'NO'),
+    gateStatus: String(state?.gateStatus || 'PASS'),
+    profile: String(state?.profile || 'strict'),
+    scannedAt: state?.scannedAt || new Date().toISOString(),
+  });
+  return state;
+}
+
+/**
+ * Reads authoritative proactive scan compliance metadata from Forge KVS.
+ */
+export async function getAutoScanState(resourceId) {
+  if (!resourceId) return null;
+  return (await kvs.get(autoScanStorageKey(resourceId))) || null;
+}
+
 async function getOrCreateMasterKey() {
   let keyHex = await kvs.getSecret(MASTER_KEY_SECRET);
   if (!keyHex || typeof keyHex !== 'string' || keyHex.length !== 64) {
