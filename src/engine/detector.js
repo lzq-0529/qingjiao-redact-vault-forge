@@ -54,9 +54,9 @@ const RULE_SPECS = [
     type: 'DATABASE_URI',
     category: 'CREDENTIAL_SECRET',
     severity: 'CRITICAL',
-    confidence: 0.98,
+    confidence: 0.995,
     regulation: 'OWASP LLM02:2025',
-    regex: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s'"`<>]+:[^\s'"`<>]+@[^\s'"`<>]+/gi,
+    regex: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s'"`<>:@]+:[^\s'"`<>]+@[^\s'"`<>]+/gi,
   },
   {
     type: 'AWS_ACCESS_KEY',
@@ -409,7 +409,7 @@ const RULE_SPECS = [
     confidence: 0.93,
     regulation: 'HIPAA 45 CFR 164.514(b)(2)(i)',
     captureGroup: 1,
-    regex: /\b(?:Patient(?:\s*Name)?|Beneficiary|Claimant|Insured)\s*[:=-]\s*([A-Z][a-z'’-]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z'’-]+)\b/g,
+    regex: /\b(?:Patient(?:\s*Name)?|Beneficiary|Claimant|Insured)\s*[:=-]\s*([A-Z](?:['’-][A-Z]|[a-z])+(?:\s+[A-Z]\.?)?\s+[A-Z](?:['’-][A-Z]|Mc[A-Z]|Mac[A-Z]|[a-z])+)\b/g,
     partialMask: (val) => val.split(/\s+/).map((w) => `${w[0]}.`).join(' '),
   },
   {
@@ -419,7 +419,7 @@ const RULE_SPECS = [
     confidence: 0.91,
     regulation: 'GDPR Art. 4 / FRCP 5.2 / HIPAA',
     captureGroup: 1,
-    regex: /\b(?:Plaintiff|Defendant|Key\s*Witness|Witness|Client|Customer|Cardholder|Employee|Complainant|Counsel|Attending\s*Physician|Physician)\s*[:=-]\s*((?:Dr\.?\s+)?[A-Z][a-z'’-]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z'’-]+)\b/g,
+    regex: /\b(?:Plaintiff|Defendant|Key\s*Witness|Witness|Client|Customer|Cardholder|Employee|Complainant|Counsel|Attending\s*Physician|Physician)\s*[:=-]\s*((?:Dr\.?\s+)?[A-Z](?:['’-][A-Z]|[a-z])+(?:\s+[A-Z]\.?)?\s+[A-Z](?:['’-][A-Z]|Mc[A-Z]|Mac[A-Z]|[a-z])+)\b/g,
     partialMask: (val) => val.replace(/^Dr\.?\s+/i, '').split(/\s+/).map((w) => `${w[0]}.`).join(' '),
   },
   {
@@ -450,9 +450,16 @@ const RULE_SPECS = [
     confidence: 0.94,
     regulation: 'HIPAA §164.514(b)(2)(iv) / GDPR',
     regex: /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]\d{3}[\s.-]\d{4}\b/g,
-    validate: (val) => {
+    validate: (val, fullText, startIdx) => {
       const d = digitsOnly(val);
-      return d.length >= 10 && d.length <= 13;
+      if (d.length < 10 || d.length > 13) return false;
+      if (typeof startIdx === 'number' && fullText) {
+        const prefix = fullText.slice(Math.max(0, startIdx - 28), startIdx);
+        if (/\b(?:NHS|NPI|MRN|Account|Acct|Order|Tracking|Routing|IBAN|BSN|NIF)\b[^,\n;]*$/i.test(prefix)) {
+          return false;
+        }
+      }
+      return true;
     },
     partialMask: (val) => `***-***-${digitsOnly(val).slice(-4)}`,
   },
@@ -570,7 +577,12 @@ export function scanText(text, options = {}) {
       }
       const end = start + value.length;
       if (!value || start === end) continue;
-      if (spec.validate && !spec.validate(value, input)) continue;
+      // Idempotency guard: never re-flag already-redacted QingJiao tokens or PCI purge markers
+      const trimmedVal = value.trim();
+      if (/^\{\{[A-Z0-9_]+_\d{4}\}\}$/.test(trimmedVal) || /^\[(?:PURGED|REDACTED)_[A-Z0-9_.]+\]$/.test(trimmedVal)) {
+        continue;
+      }
+      if (spec.validate && !spec.validate(value, input, start)) continue;
 
       rawCandidates.push({
         start,
