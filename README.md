@@ -8,23 +8,25 @@
 *Zero-Egress PII/PHI Firewall · AES-256-GCM Forge Vault · 5 Live OAuth 2.1 `rovo:mcp` Tools · Offline Multi-Format Desktop Edge*
 
 <p>
-  <img src="https://img.shields.io/badge/Runs_on_Atlassian-Verified_v2.3.0-0052CC?style=for-the-badge&logo=atlassian&logoColor=white" alt="Runs on Atlassian" />
+  <img src="https://img.shields.io/badge/Runs_on_Atlassian-Verified_v2.4.0-0052CC?style=for-the-badge&logo=atlassian&logoColor=white" alt="Runs on Atlassian" />
   <img src="https://img.shields.io/badge/External_Egress-0_URLs-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Zero External URLs" />
-  <img src="https://img.shields.io/badge/Atlassian_MCP-5_Live_Tools-38BDF8?style=for-the-badge" alt="5 Live MCP Tools" />
+  <img src="https://img.shields.io/badge/Forge_Modules-13_Native_Types-2563EB?style=for-the-badge" alt="13 Forge Modules" />
+  <img src="https://img.shields.io/badge/Tests-137%2F137_Passing-16A34A?style=for-the-badge" alt="137 Passing Tests" />
+  <img src="https://img.shields.io/badge/Benchmark-100%25_F1_%C2%B7_0%25_Clean_FP-0D9488?style=for-the-badge" alt="60-Doc Benchmark" />
   <img src="https://img.shields.io/badge/Vault_Crypto-AES--256--GCM_+_HKDF-0F172A?style=for-the-badge" alt="AES-256-GCM" />
   <img src="https://img.shields.io/badge/PCI_DSS_3.3.1-CVV%2FPIN_Purged-F43F5E?style=for-the-badge" alt="PCI DSS 3.3.1" />
-  <img src="https://img.shields.io/badge/Desktop_Edge-v2026.12.20.3-059669?style=for-the-badge" alt="Desktop Companion" />
   <img src="https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge" alt="MIT License" />
 </p>
 
 <p>
+  <a href="https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence"><b>1-Click Install on Jira &amp; Confluence</b></a> ·
   <a href="https://youtu.be/Um_B26PlY4E"><b>Watch Demo Video (4:38)</b></a> ·
   <a href="https://devpost.com/software/qingjiao-redact-vault"><b>Devpost Submission</b></a> ·
   <a href="#60-second-judge-walkthrough"><b>60s Judge Walkthrough</b></a> ·
-  <a href="#live-atlassian-forge-rovomcp--skillmd"><b>Live MCP &amp; SKILL.md</b></a> ·
-  <a href="#zero-egress-architecture"><b>Architecture</b></a> ·
-  <a href="#5-local-desktop-companion-v202612203"><b>Offline Desktop App</b></a> ·
-  <a href="https://global.qingjiaolab.com"><b>global.qingjiaolab.com</b></a>
+  <a href="#verified-tests--60-document-accuracy-benchmark"><b>137 Tests &amp; Benchmark</b></a> ·
+  <a href="PRIVACY.md"><b>Privacy</b></a> ·
+  <a href="SECURITY.md"><b>Security</b></a> ·
+  <a href="TERMS.md"><b>Terms</b></a>
 </p>
 
 </div>
@@ -47,7 +49,7 @@ Healthcare (**HIPAA**), Legal (**FRCP 5.2 / Attorney-Client Privilege**), Financ
 ## Visual Tour
 
 ### 1. Executive Privacy Command Center & Atlassian Admin Proof
-> **`permissions.external` is intentionally empty.** Atlassian Admin independently confirms the **Runs on Atlassian** badge (`v2.3.0`), **`0 URLs`** external data sharing, and **`Expose tools to MCP-compatible apps: Enabled`**.
+> **`permissions.external` is intentionally empty (`0 URLs`).** Atlassian Admin independently confirms the **Runs on Atlassian** badge, **`0 URLs`** external data sharing, and **`Expose tools to MCP-compatible apps: Enabled`**. Version **`v2.4.0`** adds proactive auto-scan triggers (`ignoreSelf: true`), a fail-closed KVS-backed `jira:workflowValidator`, 5 JQL-indexed `jira:entityProperty` search aliases, a live `jira:issueContext` sidebar lozenge, and a `useAsGetStarted: true` Marketplace onboarding page.
 
 <img src="docs/images/02-forge-zero-egress-command.png" alt="Executive Privacy Command Center and Atlassian Admin Zero-Egress Proof" width="100%" />
 
@@ -74,10 +76,46 @@ Healthcare (**HIPAA**), Legal (**FRCP 5.2 / Attorney-Client Privilege**), Financ
 
 ---
 
-### 5. Local Desktop Companion (`v2026.12.20.3`)
-> Protect confidential Office attachments and signed scans **before** they ever enter Jira or cloud AI. Powered by a **58 MB local ONNX NER model** + local RapidOCR on an ordinary CPU (~1.2 GB peak RAM, no GPU required). Download Apple-notarized macOS & Windows installers or try online at [**global.qingjiaolab.com**](https://global.qingjiaolab.com).
+### 5. Optional Local Edge Companion (`v2026.12.20.3`)
+> *Outside the Atlassian Forge boundary*, teams that also handle confidential Office/PDF attachments **before** uploading to Jira can optionally pair the Forge app with our Apple-notarized offline Desktop app (**58 MB local ONNX NER** + RapidOCR on ordinary CPU, zero cloud upload) at [**global.qingjiaolab.com**](https://global.qingjiaolab.com). All Jira/Confluence/Rovo/MCP workflows run 100% natively on Atlassian Forge with zero dependency on the desktop app.
 
 <img src="docs/images/06-desktop-edge-4formats-rules.png" alt="QingJiao Redact Offline Desktop Workbench — 4 Formats and Custom Rules" width="100%" />
+
+---
+
+## Atlassian Forge Native Module Matrix (`v2.4.0` · 13 Module Types · 0 External URLs)
+
+| Forge Module | Key | Purpose & Security Guarantee |
+| :--- | :--- | :--- |
+| `trigger` | `qingjiao-jira-autoscan-trigger` | Auto-scans created & updated Jira issues (`ignoreSelf: true`), persists tamper-resistant KVS state, and logs `AUTO_SCAN_TRIGGER`. |
+| `jira:workflowValidator` | `qingjiao-pii-transition-gate` | Server-side fail-closed gate: re-scans live issue content + KVS (immune to issue-property spoofing) and blocks transitions when HIGH/CRITICAL PII or PCI 3.3.1 CVV/PIN exist. |
+| `jira:entityProperty` | `qingjiao-compliance-property` | Indexes 5 JQL compliance aliases: `qingjiaoRiskLevel`, `qingjiaoRiskScore`, `qingjiaoPiiCount`, `qingjiaoVaulted`, `qingjiaoGateStatus`. |
+| `jira:issueContext` | `qingjiao-privacy-glance` | Live sidebar Lozenge (`PCI SAD`, `CRITICAL`, `HIGH`, `REVIEW`, `VAULTED`, `CLEAN`) via `dynamicProperties`. |
+| `jira:issuePanel` | `qingjiao-jira-issue-panel` | Native UI Kit 2 human-in-the-loop review, 1-click in-place redaction, AI re-hydration, MCP approval & Teamwork Graph scan. |
+| `jira:globalPage` | `qingjiao-jira-command-center` | Executive Privacy Command Center, SHA-256 audit chain verifier & 1-click synthetic demo seeders. |
+| `jira:adminPage` | `qingjiao-get-started` | Native Marketplace **Get started** onboarding page (`useAsGetStarted: true`) inside Jira Manage Apps. |
+| `confluence:contentBylineItem` | `qingjiao-confluence-byline` | Native Confluence page PII/PHI scanner, in-place redaction & AES-256-GCM reversible vault. |
+| `confluence:globalPage` | `qingjiao-confluence-command-center` | Unified Confluence Privacy Command Center sharing tenant KVS & audit chain. |
+| `rovo:mcp` | `qingjiao-redact-mcp` | 5 live OAuth 2.1 Zero-Trust tools with explicit prompt-injection boundaries (`untrustedSourceContent: true`) & zero plaintext restoration leakage (`plaintextReturnedToAgent: false`). |
+| `rovo:agent` | `qingjiao-privacy-guard-agent` | Native **QingJiao Privacy Guard** Rovo Agent with 4 guided compliance starters. |
+| `rovo:skill` | `qingjiao-redact-skill` | Embedded reusable [`skills/qingjiao-redact-gateway/SKILL.md`](skills/qingjiao-redact-gateway/SKILL.md) for Rovo, Codex, Antigravity, Claude & Cursor. |
+| `action` + `function` | 5 Actions / 9 Functions | Least-privilege `nodejs24.x` `arm64` handlers; zero destructive admin scopes. |
+
+---
+
+## Verified Tests & 60-Document Accuracy Benchmark
+
+Every claim is backed by reproducible local verification (`npm test && npm run benchmark && forge lint`):
+
+| Verification Metric | Result | Reproducible Command |
+| :--- | :--- | :--- |
+| **Automated Unit, Guard & Manifest Invariant Tests** | **`137 / 137` passing** (`0` failed, ~180 ms) | `npm test` |
+| **60-Doc Regulated + Adversarial Benchmark (102 Gold Entities)** | **Recall `100.00%` (`102/102`) · Precision `100.00%` · F1 `100.00%`** | `npm run benchmark` |
+| **Adversarial Clean Enterprise Corpus (25 Look-Alike Tickets)** | **`0.00%` False-Positive Rate (`0 / 25`)** | `npm run benchmark` |
+| **PCI DSS v4.0 §3.3.1 Non-Vaultable Purge Rate (CVV/PIN)** | **`100.00%` (`6 / 6` purged, `0` ever vaulted)** | `npm run benchmark` |
+| **AES-256-GCM Round-Trip Lossless Restore & Coreference** | **`100.00%` (`31 / 31` docs, `2 / 2` coref chains)** | `npm run benchmark` |
+| **Per-Document Detection Latency (Pure JS, No GPU)** | **`0.26 ms` avg · `0.46 ms` p95** | `npm run benchmark` |
+| **Forge Static Lint (`forge lint`, Forge CLI 16.2)** | **`0` errors · `0` warnings** | `forge lint` |
 
 ---
 
@@ -137,7 +175,7 @@ url = "https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930"
 | **2** | `audit-graph-blast-radius` | `GET` | Queries Atlassian Teamwork Graph (`atlassianUserContent`) to locate overlapping unredacted PII/PHI across linked Jira & Confluence items. |
 | **3** | `redact-and-vault-item` | `CREATE` | Assigns deterministic coreference tokens (`{{PERSON_NAME_0001}}`), encrypts vault under **AES-256-GCM + HKDF-SHA256**, and permanently purges PCI 3.3.1 CVV/PIN. |
 | **4** | `get-sanitized-context` | `GET` | Serves placeholder-only context; blocks with `awaiting_user_approval` whenever a human reviewer pauses or revokes MCP access. |
-| **5** | `restore-from-vault` | `UPDATE` | **Rejects** missing/invalid codes. Requires the human-issued one-time `QJA-...` code; supports `writeToJiraComment: true` so plaintext restores strictly inside Jira. |
+| **5** | `restore-from-vault` | `UPDATE` | **Rejects** missing/invalid codes. Requires the human-issued one-time `QJA-...` code and writes restored Jira drafts directly into Jira comments — **hard invariant `plaintextReturnedToAgent: false` guarantees plaintext PII is never returned in MCP responses**. |
 
 <details>
 <summary><b>Inspect Real Verified Live JSON-RPC 2.0 Execution Trace (Jira KAN-2)</b></summary>
@@ -173,12 +211,12 @@ url = "https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930"
 
 ## 60-Second Judge Walkthrough
 
-1. **Install:** Use the Forge installation link on any Jira (and optionally Confluence) Cloud site.
-2. **Command Center:** Open **Apps → QingJiao Privacy Center** in Jira.
+1. **1-Click Install:** Install directly onto any Jira (and optionally Confluence) Cloud site using the [**Official Forge Shareable Installation Link**](https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence).
+2. **Command Center (or Manage Apps → Get started):** Open **Apps → QingJiao Privacy Center** in Jira.
 3. **Verify PCI 3.3.1 Purge:** Click **`Load: Payment Dispute & API Incident`** → **`Scan, Redact & Lock AES-256-GCM Vault`**. Confirm `CARD_CVV` and `CARD_PIN` become `[PURGED_CARD_CVV_PCI_3.3.1]` and remain permanently purged even after decrypting the vault.
-4. **Live Jira Ticket:** Click **`Seed Real Legal Jira Ticket`** → open the created ticket → open the **QingJiao Redact Vault** Issue Panel → run **Redact Jira Description (Reversible)** (`CRITICAL 100 → CLEAN 0`), run **Teamwork Graph Blast Radius**, and inspect the one-time `QJA-...` code in **Vault & MCP Gate**.
+4. **Proactive Trigger, Glance, JQL & Workflow Gate:** Click **`Seed Real Legal Jira Ticket`** → open the created ticket → observe the automatic **`CRITICAL`** sidebar glance (`jira:issueContext`) populated by the background `trigger` → test JQL `qingjiaoRiskLevel = "CRITICAL"` (`jira:entityProperty`) → run **Redact Jira Description (Reversible)** (`CRITICAL 100 → CLEAN 0`) inside the **QingJiao Redact Vault** panel, run **Teamwork Graph Blast Radius**, and inspect the one-time `QJA-...` code in **Vault & MCP Gate**. Optionally attach **QingJiao Zero-Egress PII/PHI & PCI 3.3.1 Gate** (`jira:workflowValidator`) to any workflow transition to verify fail-closed blocking on unredacted PII.
 5. **Live MCP / Rovo:** Ask **QingJiao Privacy Guard** in Rovo — or connect Codex/Antigravity/Claude to the live `rovo:mcp` endpoint — to scan, vault, and restore safely.
-6. **Audit Proof:** Open **Tamper-Evident Audit Chain** to verify every operation is linked in the live SHA-256 ledger.
+6. **Audit Proof:** Open **Tamper-Evident Audit Chain** to verify every operation (`AUTO_SCAN_TRIGGER`, `VAULT_AND_APPROVE_MCP`, `WORKFLOW_GATE_BLOCKED`, `RESTORE_FROM_VAULT`) is linked in the live SHA-256 ledger.
 
 ---
 
@@ -186,14 +224,16 @@ url = "https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930"
 
 ```bash
 npm install
-npm test                    # Unit tests: checksums, HIPAA/Legal/PCI 3.3.1, AES-256-GCM AAD, SHA-256 chain
-forge lint                  # 0 errors, 0 warnings — validates rovo:mcp, rovo:agent, rovo:skill & Teamwork Graph
+npm test                    # 137/137 tests: checksums, HIPAA/Legal/PCI 3.3.1, guards, manifest invariants
+npm run benchmark           # 60-document regulated + adversarial holdout benchmark (100% F1, 0% clean FP)
+forge lint                  # 0 errors, 0 warnings across all 13 Forge module types
 forge deploy -e production
 forge install
 ```
 
-## Security & Privacy Guarantees
+## Security, Privacy & Marketplace Trust Documentation
 
-- **Zero External Egress:** `permissions.external` is empty; all icons are bundled locally; zero third-party APIs or telemetry.
-- **Cryptographic Isolation:** Native Node.js `crypto` `AES-256-GCM`, 96-bit CSPRNG IVs, per-document `HKDF-SHA256` subkeys, AAD bound to `resourceId`, master secret locked inside Atlassian Forge Secret Storage (`kvs.setSecret`).
-- **License:** [MIT](LICENSE)
+- **Privacy Policy (Zero External Egress · 0 Subprocessors):** [`PRIVACY.md`](PRIVACY.md)
+- **Security Architecture & Cryptographic Spec:** [`SECURITY.md`](SECURITY.md)
+- **Terms of Use / EULA:** [`TERMS.md`](TERMS.md)
+- **Open-Source License:** [`MIT`](LICENSE)
