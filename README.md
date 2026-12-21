@@ -18,6 +18,7 @@
 </p>
 
 <p>
+  <a href="https://youtu.be/Um_B26PlY4E"><b>Watch Demo Video (4:38)</b></a> ·
   <a href="https://devpost.com/software/qingjiao-redact-vault"><b>Devpost Submission</b></a> ·
   <a href="#60-second-judge-walkthrough"><b>60s Judge Walkthrough</b></a> ·
   <a href="#live-atlassian-forge-rovomcp--skillmd"><b>Live MCP &amp; SKILL.md</b></a> ·
