@@ -35,7 +35,7 @@ atlassian-forge, rovo-mcp, rovo-agent, teamwork-graph, jira, confluence, nodejs,
 - **Atlassian Marketplace Listing (`3304862748`):** `https://marketplace.atlassian.com/apps/3304862748`
 - **Live Forge MCP Endpoint (`rovo:mcp`):** `https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930`
 - **Public GitHub Repo (MIT + `SKILL.md`):** `https://github.com/lzq-0529/qingjiao-redact-vault-forge`
-- **Global Website & Offline Desktop App (`v2026.12.20.3`):** `https://global.qingjiaolab.com`
+- **Global Website & Offline Desktop App (`v2026.12.21.1`):** `https://global.qingjiaolab.com`
 - **Online Browser Trial (No Login):** `https://app-global.qingjiaolab.com/r`
 
 ---
@@ -51,7 +51,7 @@ atlassian-forge, rovo-mcp, rovo-agent, teamwork-graph, jira, confluence, nodejs,
 | **03** | `03-jira-inplace-and-pci331.png` | **1-Click Jira In-Place Redaction (`CRITICAL 100 → CLEAN 0`) & Hard PCI DSS 3.3.1 Boundary** — `CARD_CVV` and `CARD_PIN` are permanently purged and never stored, not even encrypted. |
 | **04** | `04-live-rovo-mcp-human-gate.png` | **5 Live Atlassian Forge `rovo:mcp` Tools + Human-in-the-Loop Gate** — OAuth 2.1 PKCE consent, live Codex & Antigravity traces, blocked unauthorized restore, and one-time human code `QJA-9FF3A02A7590`. |
 | **05** | `05-teamwork-graph-audit-chain.png` | **Teamwork Graph Blast Radius + Local AI Re-Hydration + 9-Block SHA-256 Audit Chain** — Cross-product PII exposure across Jira & Confluence sealed in a verifiable cryptographic ledger. |
-| **06** | `06-desktop-edge-4formats-rules.png` | **Offline Desktop Companion (`v2026.12.20.3`)** — 58 MB local ONNX NER on ordinary CPU across Word, Excel (`=SUM` intact), PowerPoint, Complex PDF (Signature/Seal/QR), and Custom Blocklist/Allowlist. |
+| **06** | `06-desktop-edge-4formats-rules.png` | **Offline Desktop Companion (`v2026.12.21.1`)** — 58 MB local ONNX NER on ordinary CPU across Word, Excel (`=SUM` intact), PowerPoint, Complex PDF (Signature/Seal/QR), and Custom Blocklist/Allowlist. |
 
 ---
 
@@ -139,7 +139,7 @@ Because sensitive data rarely stops at one ticket:
 
 ![QingJiao Redact Desktop Global Edition — 4 Office Formats and Custom Rules](https://raw.githubusercontent.com/lzq-0529/qingjiao-redact-vault-forge/main/docs/images/06-desktop-edge-4formats-rules.png)
 
-Real enterprise incidents don't start in plain text — they arrive as signed PDFs, Word contracts, multi-sheet payroll spreadsheets, and Series B board decks. Our Apple-notarized **QingJiao Redact Desktop (`v2026.12.20.3`)** completes the local edge at [`global.qingjiaolab.com`](https://global.qingjiaolab.com):
+Real enterprise incidents don't start in plain text — they arrive as signed PDFs, Word contracts, multi-sheet payroll spreadsheets, and Series B board decks. Our Apple-notarized **QingJiao Redact Desktop (`v2026.12.21.1`)** completes the local edge at [`global.qingjiaolab.com`](https://global.qingjiaolab.com):
 - **Ordinary CPU, No GPU Needed:** Runs a compressed **58 MB ONNX NER model** + local RapidOCR (~1.2 GB peak RAM).
 - **4 Native Business Formats in One Batch:** Word (`.docx`), multi-sheet Excel (`.xlsx` preserving live `=SUM` formulas), PowerPoint (`.pptx`), and Complex PDFs.
 - **Physical Pixel-Layer PDF Blackout:** Automatically detects and permanently wipes **handwritten signatures**, **crimson corporate seals**, and **QR verification codes** right at the underlying PDF pixel/content stream (never a peel-off overlay).

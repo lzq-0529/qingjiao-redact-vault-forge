@@ -79,7 +79,7 @@ Healthcare (**HIPAA**), Legal (**FRCP 5.2 / Attorney-Client Privilege**), Financ
 
 ---
 
-### 5. Optional Local Edge Companion (`v2026.12.20.3`)
+### 5. Optional Local Edge Companion (`v2026.12.21.1`)
 > *Outside the Atlassian Forge boundary*, teams that also handle confidential Office/PDF attachments **before** uploading to Jira can optionally pair the Forge app with our Apple-notarized offline Desktop app (**58 MB local ONNX NER** + RapidOCR on ordinary CPU, zero cloud upload) at [**global.qingjiaolab.com**](https://global.qingjiaolab.com). All Jira/Confluence/Rovo/MCP workflows run 100% natively on Atlassian Forge with zero dependency on the desktop app.
 
 <img src="docs/images/06-desktop-edge-4formats-rules.png" alt="QingJiao Redact Offline Desktop Workbench — 4 Formats and Custom Rules" width="100%" />
