@@ -9,6 +9,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Runs_on_Atlassian-Verified_v2.4.0-0052CC?style=for-the-badge&logo=atlassian&logoColor=white" alt="Runs on Atlassian" />
+  <a href="https://ecosystem.atlassian.net/browse/ECOHELP-201270"><img src="https://img.shields.io/badge/Atlassian_Marketplace-Submitted_(ECOHELP--201270)-0052CC?style=for-the-badge&logo=atlassian&logoColor=white" alt="Atlassian Marketplace Submitted ECOHELP-201270" /></a>
   <img src="https://img.shields.io/badge/External_Egress-0_URLs-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Zero External URLs" />
   <img src="https://img.shields.io/badge/Forge_Modules-13_Native_Types-2563EB?style=for-the-badge" alt="13 Forge Modules" />
   <img src="https://img.shields.io/badge/Tests-137%2F137_Passing-16A34A?style=for-the-badge" alt="137 Passing Tests" />
@@ -20,6 +21,8 @@
 
 <p>
   <a href="https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence"><b>1-Click Install on Jira &amp; Confluence</b></a> ·
+  <a href="https://marketplace.atlassian.com/apps/3304862748"><b>Marketplace Listing</b></a> ·
+  <a href="https://ecosystem.atlassian.net/browse/ECOHELP-201270"><b>Marketplace Review (ECOHELP-201270)</b></a> ·
   <a href="https://youtu.be/Um_B26PlY4E"><b>Watch Demo Video (4:38)</b></a> ·
   <a href="https://devpost.com/software/qingjiao-redact-vault"><b>Devpost Submission</b></a> ·
   <a href="#60-second-judge-walkthrough"><b>60s Judge Walkthrough</b></a> ·
@@ -217,6 +220,10 @@ url = "https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930"
 4. **Proactive Trigger, Glance, JQL & Workflow Gate:** Click **`Seed Real Legal Jira Ticket`** → open the created ticket → observe the automatic **`CRITICAL`** sidebar glance (`jira:issueContext`) populated by the background `trigger` → test JQL `qingjiaoRiskLevel = "CRITICAL"` (`jira:entityProperty`) → run **Redact Jira Description (Reversible)** (`CRITICAL 100 → CLEAN 0`) inside the **QingJiao Redact Vault** panel, run **Teamwork Graph Blast Radius**, and inspect the one-time `QJA-...` code in **Vault & MCP Gate**. Optionally attach **QingJiao Zero-Egress PII/PHI & PCI 3.3.1 Gate** (`jira:workflowValidator`) to any workflow transition to verify fail-closed blocking on unredacted PII.
 5. **Live MCP / Rovo:** Ask **QingJiao Privacy Guard** in Rovo — or connect Codex/Antigravity/Claude to the live `rovo:mcp` endpoint — to scan, vault, and restore safely.
 6. **Audit Proof:** Open **Tamper-Evident Audit Chain** to verify every operation (`AUTO_SCAN_TRIGGER`, `VAULT_AND_APPROVE_MCP`, `WORKFLOW_GATE_BLOCKED`, `RESTORE_FROM_VAULT`) is linked in the live SHA-256 ledger.
+
+> **Marketplace Submission & Dual-App Transparency Note:** Because Atlassian Forge disables an app's shareable installation link once submitted to the Marketplace, we maintain two identical `Runs on Atlassian` production builds from this repository:
+> - **Judge Evaluation & Live MCP Build (`ari:cloud:ecosystem::app/1a728855-d18c-441a-aedc-363062e2a930`, `v2.4.0`):** Active 1-click shareable installation link above + live `rovo:mcp` endpoint.
+> - **Atlassian Marketplace Public Listing (`ari:cloud:ecosystem::app/aae8d801-6350-4cb5-b1da-484b772a2361`):** Free public listing submitted under vendor **QingJiao Security Lab** at [**marketplace.atlassian.com/apps/3304862748**](https://marketplace.atlassian.com/apps/3304862748) — Atlassian Marketplace review ticket [**ECOHELP-201270**](https://ecosystem.atlassian.net/browse/ECOHELP-201270).
 
 ---
 

@@ -18,10 +18,10 @@ Embrace frontier AI, protect core data: Zero-Egress Forge Vault, PCI 3.3.1 purge
 
 ### Track Selection
 - **Primary Category:** `Apps for Specialized Industries` *(Healthcare HIPAA · Legal FRCP 5.2 · Finance PCI DSS v4.0 · DevSecOps)*
-- **Bonus Categories:**
-  - `Best App with Atlassian MCP` *(5 live OAuth 2.1 `rovo:mcp` tools + open-source `SKILL.md` verified on Codex & Antigravity)*
-  - `Best Agents` *(Native `rovo:agent` "QingJiao Privacy Guard" + embedded `rovo:skill`)*
-  - `Best Apps with Teamwork Graph Integration` *(`api.asUser().requestTeamworkGraph` cross-workspace PII blast radius)*
+- **Bonus Prize:** `Best Marketplace published app`
+- **Bonus Prize URL (Official Atlassian Marketplace Review Ticket):** `https://ecosystem.atlassian.net/browse/ECOHELP-201270`
+- **Public Marketplace App Listing (Free, Cloud):** `https://marketplace.atlassian.com/apps/3304862748`
+- **Also Integrates:** `rovo:mcp` (5 live OAuth 2.1 tools + `SKILL.md`), `rovo:agent` (`QingJiao Privacy Guard`), `rovo:skill`, and `Teamwork Graph` (`api.asUser().requestTeamworkGraph`)
 
 ### Built With *(Devpost Tags)*
 ```text
@@ -29,8 +29,10 @@ atlassian-forge, rovo-mcp, rovo-agent, teamwork-graph, jira, confluence, nodejs,
 ```
 
 ### Try It Out Links
-- **Public 1080p Demo Video (4m38s, YouTube):** `https://youtu.be/Um_B26PlY4E`
-- **Official Forge Install Link (Jira + Confluence):** `https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence`
+- **Public 1080p Demo Video (YouTube):** `https://youtu.be/nGvq-tIbuqw`
+- **Official Forge Install Link (Jira + Confluence, Judge Eval Build `1a728855-...`):** `https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence`
+- **Atlassian Marketplace Review Ticket (`ECOHELP-201270`):** `https://ecosystem.atlassian.net/browse/ECOHELP-201270`
+- **Atlassian Marketplace Listing (`3304862748`):** `https://marketplace.atlassian.com/apps/3304862748`
 - **Live Forge MCP Endpoint (`rovo:mcp`):** `https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930`
 - **Public GitHub Repo (MIT + `SKILL.md`):** `https://github.com/lzq-0529/qingjiao-redact-vault-forge`
 - **Global Website & Offline Desktop App (`v2026.12.20.3`):** `https://global.qingjiaolab.com`
@@ -83,8 +85,13 @@ We built **QingJiao Redact Vault** to turn **Atlassian Forge** into a **Zero-Egr
 ![Executive Privacy Command Center and Atlassian Admin Zero-Egress Proof](https://raw.githubusercontent.com/lzq-0529/qingjiao-redact-vault-forge/main/docs/images/02-forge-zero-egress-command.png)
 
 Unlike DLP plugins that forward your Jira tickets to an external vendor server, **`permissions.external` in our `manifest.yml` is completely empty**:
-- Officially verified **Runs on Atlassian** (`v2.3.0`, Node.js 24 + native Forge UI Kit 2 + `@forge/kvs`).
-- Atlassian Admin confirms: **`This app has permission to communicate with 0 URLs`** and **`Expose tools to MCP-compatible apps: Enabled`**.
+- Officially verified **Runs on Atlassian** (`v2.4.0`, 13 native Forge module types on Node.js 24 `arm64` + UI Kit 2 + `@forge/kvs`) and **submitted to the Atlassian Marketplace** under vendor **QingJiao Security Lab** ([Listing #3304862748](https://marketplace.atlassian.com/apps/3304862748) · Review Ticket [**ECOHELP-201270**](https://ecosystem.atlassian.net/browse/ECOHELP-201270)).
+- Atlassian Admin independently confirms: **`This app has permission to communicate with 0 URLs`** and **`Expose tools to MCP-compatible apps: Enabled`**.
+- **Proactive Zero-Touch Jira Enforcement (`v2.4.0`):**
+  - `trigger` (`avi:jira:created:issue` / `updated` with `filter.ignoreSelf: true`) automatically scans every ticket on creation/edit and records tamper-resistant KVS compliance state.
+  - `jira:workflowValidator` (fail-closed server-side KVS + live re-scan — immune to user-writable issue-property spoofing) blocks workflow transitions whenever HIGH/CRITICAL PII (`riskScore >= 45`) or any PCI 3.3.1 CVV/PIN remains unredacted.
+  - `jira:entityProperty` indexes 5 JQL compliance aliases (`qingjiaoRiskLevel`, `qingjiaoRiskScore`, `qingjiaoPiiCount`, `qingjiaoVaulted`, `qingjiaoGateStatus`).
+  - `jira:issueContext` displays a live sidebar risk Lozenge (`PCI SAD`, `CRITICAL`, `HIGH`, `REVIEW`, `VAULTED`, `CLEAN`), and `jira:adminPage` (`useAsGetStarted: true`) powers the native Marketplace **Get started** onboarding flow.
 - **Executive Privacy Command Center** brings 5 regulatory profiles (**HIPAA Safe Harbor**, **FRCP 5.2 Legal**, **PCI DSS v4.0 & GLBA**, **DevSecOps OWASP LLM02**, and **All-in-One Enterprise Strict**) plus **1-click synthetic demo ticket seeders** so judges can verify everything in 60 seconds.
 
 ---
@@ -113,7 +120,7 @@ Our `rovo:mcp` server is **live and OAuth 2.1 PKCE-verified** at `https://mcp.at
 | `2. audit-graph-blast-radius` | Traverses **Atlassian Teamwork Graph** (`atlassianUserContent`) to flag exposed linked Jira/Confluence work items (e.g., `KAN-3`). |
 | `3. redact-and-vault-item` | Locks 11+ entities under **AES-256-GCM / HKDF-SHA256**, purges PCI CVV/PIN, and marks the ticket `mcpApproved: true`. |
 | `4. get-sanitized-context` | Feeds **only** deterministic placeholders (`{{CASE_DOCKET_NO_0001}}`, `{{US_SSN_0001}}`) into the external LLM context. |
-| `5. restore-from-vault` | **Blocks** unauthorized calls (`MCP_OPERATION_FAILED: Invalid vault approval code`). Only when a human supplies the one-time **`QJA-...`** code from Jira UI — with `writeToJiraComment: true` — does Forge write the restored summary **straight into Jira**, so **plaintext PII never returns to the external AI context**. |
+| `5. restore-from-vault` | **Blocks** unauthorized calls (`MCP_OPERATION_FAILED: Invalid vault approval code`). Requires the human-issued one-time **`QJA-...`** code from Jira UI and writes restored drafts **directly into Jira comments** — our hard invariant **`plaintextReturnedToAgent: false`** guarantees plaintext PII is **never** returned in MCP/LLM responses (with explicit `untrustedSourceContent: true` prompt-injection boundaries). |
 
 ---
 
@@ -140,11 +147,29 @@ Real enterprise incidents don't start in plain text — they arrive as signed PD
 
 ---
 
+### 6. Reproducible Verification (`137/137` Tests · 60-Document `100% F1` Benchmark)
+
+Every security, accuracy, and cryptographic claim is reproducible locally via `npm test && npm run benchmark && forge lint`:
+
+| Verification Metric | Verified Result |
+| :--- | :--- |
+| **Automated Unit, Guard & Manifest Invariant Tests (`npm test`)** | **`137 / 137` passing** (`0` failed, ~180 ms) |
+| **60-Doc Regulated + Adversarial Holdout Corpus (102 Gold Entities)** | **Recall `100.00%` (`102/102`) · Precision `100.00%` · F1 `100.00%`** |
+| **25 Adversarial Clean Enterprise Tickets (Look-Alike IDs & Telemetry)** | **`0.00%` False-Positive Rate (`0 / 25`)** |
+| **PCI DSS v4.0 §3.3.1 CVV/PIN Non-Vaultable Purge** | **`100.00%` (`6 / 6` purged, `0` ever vaulted)** |
+| **AES-256-GCM Round-Trip Lossless Restore & Coreference** | **`100.00%` (`31 / 31` docs, `2 / 2` coref chains)** |
+| **Pure-JS In-Sandbox Latency (No External API / No GPU)** | **`0.26 ms` avg · `0.46 ms` p95** |
+| **Atlassian Forge Lint (`forge lint`)** | **`0` errors · `0` warnings across 13 Forge module types** |
+
+---
+
 ### 60-Second Judge Verification Guide
 
-1. Install via the **Forge Installation Link** on any Jira (and optionally Confluence) Cloud site.
-2. Open **Apps → QingJiao Privacy Center** in Jira.
+1. **1-Click Install on Jira & Confluence:** [Install QingJiao Redact Vault (`v2.4.0`) directly via the Official Forge Shareable Installation Link](https://developer.atlassian.com/console/install/1a728855-d18c-441a-aedc-363062e2a930?signature=AYABeOn8P1wr6pgKoCmGw8kERygAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZbclyig8AqczoPEuNkgJpwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDD6xbk1QBMkGNTBXkwIBEIA7nSo%2FCRpTn9sm6Q9xi9%2FiJlCBvtVMkYwfB0i3W0QlLNBcdQM4GKl5RiNSdlV7GHl7xtk7wvUOyFsVFjkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE9rdR6ScCVrvhNSnEP9iwBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMLCQ%2F0pLDEiq8Pa%2BhAgEQgDu8%2F5pTG9nmmAsNHS%2BPlv%2FNapPkBR3N0edjv%2Flx9LrnHuPnBUltN%2FD4Mi8UnGifdL7VzLleoG9yY8vNdgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUVytbHjSHMwkvbFhBm4Df0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTfW5PGOwHhiT0sv0CARCAO1jWOnVi8WV%2BplKcFsNv171TCf8tL%2F5JjZfTN4x07hHqUFPATIP77KLkn4ARpRhJoLoGEgthOVol6EC7AgAAAAAMAAAQAAAAAAAAAAAAAAAAABWKFlw2dHdU8IzoWPIjJ6f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKOLf%2BnMLDrVs%2BDiHq2AfLr0GhK2h3PcVyN1uRJD8pE32MQ5tdHsaQIXgwdTW2XxuVqRX4trnAmDyh7GDX19gSCxSc%3D&product=jira&product=confluence) *(also submitted as a Free Atlassian Marketplace app at [marketplace.atlassian.com/apps/3304862748](https://marketplace.atlassian.com/apps/3304862748), review ticket [ECOHELP-201270](https://ecosystem.atlassian.net/browse/ECOHELP-201270))*.
+2. Open **Apps → QingJiao Privacy Center** (or **Manage Apps → Get started**) in Jira.
 3. Click **`Load: Payment Dispute & API Incident (PCI DSS 3.3.1 + Secrets)`** → **`Scan, Redact & Lock AES-256-GCM Vault`** — verify `CARD_CVV` / `CARD_PIN` are permanently purged while PAN/IBAN restore cleanly.
-4. Click **`Seed Real Legal Jira Ticket`** → open the created ticket → open the **QingJiao Redact Vault** panel → run **1-click in-place redaction (`CRITICAL 100 → CLEAN 0`)**, click **Teamwork Graph Blast Radius → Scan**, and inspect the one-time **`QJA-...`** code in **Vault & MCP Gate**.
+4. Click **`Seed Real Legal Jira Ticket`** → open the created ticket → observe the automatic **`CRITICAL`** sidebar glance (`jira:issueContext`) populated by the background `trigger` → test JQL `qingjiaoRiskLevel = "CRITICAL"` (`jira:entityProperty`) → run **1-click in-place redaction (`CRITICAL 100 → CLEAN 0`)**, click **Teamwork Graph Blast Radius → Scan**, and inspect the one-time **`QJA-...`** code in **Vault & MCP Gate**. Optionally attach **QingJiao Zero-Egress PII/PHI & PCI 3.3.1 Gate** (`jira:workflowValidator`) to any workflow transition to test fail-closed PII blocking.
 5. Ask **Rovo (`QingJiao Privacy Guard`)** or connect any MCP client (Codex / Antigravity / Claude) to `https://mcp.atlassian.com/forge/1a728855-d18c-441a-aedc-363062e2a930` using `skills/qingjiao-redact-gateway/SKILL.md`.
-6. Return to **Tamper-Evident Audit Chain** to verify every action is sealed in the live SHA-256 hash ledger.
+6. Return to **Tamper-Evident Audit Chain** to verify every action (`AUTO_SCAN_TRIGGER`, `VAULT_AND_APPROVE_MCP`, `WORKFLOW_GATE_BLOCKED`, `RESTORE_FROM_VAULT`) is sealed in the live SHA-256 hash ledger.
+
+> **Dual-App Transparency Note:** Per Atlassian Forge policy, submitting an app to the Marketplace disables its shareable installation link. We therefore maintain two identical `Runs on Atlassian` production builds from this repo: **App #1 (`1a728855-...`, `v2.4.0`)** keeps the 1-click Judge Evaluation Install Link and Live MCP endpoint active, while **App #2 (`aae8d801-...`)** is the identical Free public Atlassian Marketplace listing ([`3304862748`](https://marketplace.atlassian.com/apps/3304862748) · [`ECOHELP-201270`](https://ecosystem.atlassian.net/browse/ECOHELP-201270)).
